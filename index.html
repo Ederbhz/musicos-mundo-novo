@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#123b67" />
+    <meta
+      name="description"
+      content="Agenda e escala de músicos da Comunidade Mundo Novo."
+    />
+    <title>Músicos Mundo Novo</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Músicos Mundo Novo - início">
+        <span class="brand-mark" aria-hidden="true">MN</span>
+        <span>
+          <strong>Músicos Mundo Novo</strong>
+          <small>Agenda e escala da comunidade</small>
+        </span>
+      </a>
+      <button id="sign-out-button" class="button button-outline" type="button" hidden>
+        Sair
+      </button>
+    </header>
+
+    <main class="page-shell">
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <section id="setup-panel" class="panel setup-panel" hidden>
+        <p class="eyebrow">Configuração necessária</p>
+        <h1>Conecte o projeto ao Supabase</h1>
+        <p>
+          Preencha <code>SUPABASE_URL</code> e <code>SUPABASE_ANON_KEY</code>
+          em <code>config.js</code> depois de criar o projeto e aplicar
+          <code>supabase/schema.sql</code>.
+        </p>
+        <p>
+          A chave anon/public pode ficar no site; nunca coloque aqui a chave
+          <code>service_role</code>. As permissões são aplicadas pelas políticas
+          RLS do banco.
+        </p>
+      </section>
+
+      <section id="auth-panel" class="auth-layout" hidden>
+        <div class="intro">
+          <p class="eyebrow">Comunidade Católica Mundo Novo</p>
+          <h1>Escala organizada, equipe em sintonia.</h1>
+          <p>
+            Consulte os próximos eventos, veja sua função e confirme sua
+            presença pelo celular.
+          </p>
+        </div>
+
+        <div class="panel auth-panel">
+          <div class="form-tabs" role="tablist" aria-label="Acesso">
+            <button id="login-tab" class="tab active" type="button" role="tab" aria-selected="true">
+              Entrar
+            </button>
+            <button id="signup-tab" class="tab" type="button" role="tab" aria-selected="false">
+              Criar acesso
+            </button>
+          </div>
+
+          <form id="login-form" class="form-stack">
+            <label>
+              E-mail
+              <input name="email" type="email" autocomplete="email" required />
+            </label>
+            <label>
+              Senha
+              <input
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                minlength="8"
+                required
+              />
+            </label>
+            <button class="button button-primary" type="submit">Entrar na agenda</button>
+          </form>
+
+          <form id="signup-form" class="form-stack" hidden>
+            <label>
+              Nome completo
+              <input name="full_name" type="text" autocomplete="name" maxlength="100" required />
+            </label>
+            <label>
+              Instrumento ou função
+              <input name="instrument" type="text" maxlength="100" placeholder="Ex.: voz, violão, teclado" />
+            </label>
+            <label>
+              E-mail
+              <input name="email" type="email" autocomplete="email" required />
+            </label>
+            <label>
+              Senha
+              <input
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+              />
+            </label>
+            <button class="button button-primary" type="submit">Criar meu acesso</button>
+            <p class="form-help">
+              O cadastro cria um perfil de músico. A coordenação pode ser
+              habilitada pelo administrador do projeto.
+            </p>
+          </form>
+        </div>
+      </section>
+
+      <section id="dashboard" hidden>
+        <div class="dashboard-heading">
+          <div>
+            <p class="eyebrow">Agenda compartilhada</p>
+            <h1 id="welcome-title">Olá</h1>
+            <p id="role-label" class="muted"></p>
+          </div>
+          <button id="refresh-button" class="button button-outline" type="button">
+            Atualizar agenda
+          </button>
+        </div>
+
+        <section id="coordinator-panel" class="panel coordinator-panel" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Coordenação</p>
+              <h2>Criar evento</h2>
+            </div>
+          </div>
+          <form id="event-form" class="event-form">
+            <label>
+              Evento
+              <input name="title" type="text" maxlength="120" placeholder="Ex.: Ensaio ou celebração" required />
+            </label>
+            <label>
+              Data e horário
+              <input name="starts_at" type="datetime-local" required />
+            </label>
+            <label>
+              Local
+              <input name="location" type="text" maxlength="160" placeholder="Opcional" />
+            </label>
+            <label class="wide-field">
+              Observações
+              <input name="notes" type="text" maxlength="500" placeholder="Opcional" />
+            </label>
+            <button class="button button-primary" type="submit">Adicionar à agenda</button>
+          </form>
+          <div class="members-section">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Acessos</p>
+                <h2>Músicos cadastrados</h2>
+              </div>
+            </div>
+            <ul id="members-list" class="members-list"></ul>
+          </div>
+        </section>
+
+        <section class="events-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Programação</p>
+              <h2>Próximos eventos</h2>
+            </div>
+          </div>
+          <div id="events-list" class="events-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Músicos Mundo Novo</span>
+      <span>Agenda da comunidade</span>
+    </footer>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
